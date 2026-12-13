@@ -1,0 +1,83 @@
+ref	idx	surface	strong	note
+Gen.1.1	1	Na	-	przyimek z prefiksu בְּ – klasyczny Strong nie numeruje prefiksów (KJV wiąże „In” z H7225)
+Gen.1.1	2	początku	H7225	
+Gen.1.1	3	Bóg	H430	
+Gen.1.1	4	stworzył	H1254	
+Gen.1.1	5	niebo	H8064	
+Gen.1.1	6	i	-	prefiks וְ
+Gen.1.1	7	ziemię	H776	
+Gen.1.4	1	Bóg	H430	
+Gen.1.4	2	widział	H7200	
+Gen.1.4	3	że	H3588	
+Gen.1.4	4	światłość	H216	
+Gen.1.4	5	była	-	słowo dodane przez tłumacza (\add)
+Gen.1.4	6	dobra	H2896	
+Gen.1.4	7	I	-	prefiks וַ
+Gen.1.4	8	oddzielił	H914	
+Gen.1.4	9	Bóg	H430	
+Gen.1.4	10	światłość	H216	
+Gen.1.4	11	od	H996	hebr. „między … a między” oddane jednym „od”
+Gen.1.4	12	ciemności	H2822	
+Ps.23.1	1	PAN	H3068	
+Ps.23.1	2	jest	-	kopula niewyrażona w hebrajskim
+Ps.23.1	3	moim	-	sufiks zaimkowy ־ִי przy H7462
+Ps.23.1	4	pasterzem	H7462	
+Ps.23.1	5	niczego	-	przeczenie złożone (pol.), brak odpowiednika
+Ps.23.1	6	mi	-	osoba w formie czasownika
+Ps.23.1	7	nie	H3808	
+Ps.23.1	8	zabraknie	H2637	
+John.1.1	1	Na	G1722	
+John.1.1	2	początku	G746	
+John.1.1	3	było	G2258	KJV G2258 = TAGNT G1510 (forma ἦν)
+John.1.1	4	Słowo	G3056	
+John.1.1	5	a	G2532	
+John.1.1	6	Słowo	G3056	
+John.1.1	7	było	G2258	
+John.1.1	8	u	G4314	
+John.1.1	9	Boga	G2316	
+John.1.1	10	i	G2532	
+John.1.1	11	Bogiem	G2316	
+John.1.1	12	było	G2258	
+John.1.1	13	Słowo	G3056	
+John.3.16	1	Tak	G3779	
+John.3.16	2	bowiem	G1063	
+John.3.16	3	Bóg	G2316	
+John.3.16	4	umiłował	G25	
+John.3.16	5	świat	G2889	
+John.3.16	6	że	G5620	
+John.3.16	7	dał	G1325	
+John.3.16	8	swego	G846	αὐτοῦ – tylko TR/Byz/Treg (nie NA28)
+John.3.16	9	jednorodzonego	G3439	
+John.3.16	10	Syna	G5207	
+John.3.16	11	aby	G2443	KJV koduje ἵνα μή łącznie jako G3363
+John.3.16	12	każdy	G3956	
+John.3.16	13	kto	G3588	rodzajnik przy imiesłowie (ὁ πιστεύων) – decyzja redakcyjna
+John.3.16	14	w	G1519	
+John.3.16	15	niego	G846	
+John.3.16	16	wierzy	G4100	
+John.3.16	17	nie	G3361	
+John.3.16	18	zginął	G622	
+John.3.16	19	ale	G235	
+John.3.16	20	miał	G2192	
+John.3.16	21	życie	G2222	
+John.3.16	22	wieczne	G166	
+Rom.8.28	1	A	G1161	
+Rom.8.28	2	wiemy	G1492	TAGNT G6063 (numeracja rozszerzona) vs klasyczny G1492
+Rom.8.28	3	że	G3754	
+Rom.8.28	4	wszystko	G3956	
+Rom.8.28	5	współdziała	G4903	
+Rom.8.28	6	dla	G1519	
+Rom.8.28	7	dobra	G18	
+Rom.8.28	8	tych	G3588	
+Rom.8.28	9	którzy	-	zaimek względny z imiesłowu
+Rom.8.28	10	miłują	G25	
+Rom.8.28	11	Boga	G2316	
+Rom.8.28	12	to	-	\add
+Rom.8.28	13	jest	-	\add
+Rom.8.28	14	tych	G3588	
+Rom.8.28	15	którzy	-	
+Rom.8.28	16	są	G5607	KJV G5607 = TAGNT G1510 (imiesłów ὤν)
+Rom.8.28	17	powołani	G2822	
+Rom.8.28	18	według	G2596	
+Rom.8.28	19	postanowienia	G4286	
+Rom.8.28	20	Boga	-	\add – w greckim brak (KJV: „his”)
