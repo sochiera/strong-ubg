@@ -2,8 +2,9 @@
 
 Stan na 2026-12-13. Kolumna „Weryfikacja” mówi, co sprawdzono realnie
 (pobranie pliku, odczyt licencji), a co pochodzi tylko z opisu i jest
-**niezweryfikowane**. Żaden z wymienionych plików nie jest kopiowany do tego
-repozytorium — `scripts/fetch_sources.sh` pobiera je do `cache/` (poza gitem).
+**niezweryfikowane**. Materiały, których licencja pozwala na redystrybucję, są
+od 14.12.2026 skopiowane bez zmian do `sources/` (UBG, KJV-Strong, OSHB, TAGNT,
+słowniki Stronga XML — patrz `NOTICE.md`); pozostałe są tylko wskazane odnośnikiem.
 
 ## A. Tekst UBG
 
@@ -20,7 +21,7 @@ Uwaga: domena `ubg.pl` **nie** należy do projektu UBG (United Beverages Group).
 **Rozbieżność licencji:** eBible podaje CC BY-ND 4.0 (© 2018), CrossWire
 „Copyrighted; free non-commercial distribution” (© 2017). Do pracy przyjmujemy
 CC BY-ND 4.0 z eBible jako warunki najnowsze i najbardziej precyzyjne, ale
-potwierdzenie u wydawcy jest częścią blokady (patrz `docs/prawa.md`).
+decyzja o publikacji: `docs/prawa.md` (14.12.2026 — publikujemy, tekst bez zmian).
 
 ## B. Numeracja Stronga, teksty źródłowe, leksykony
 

@@ -1,30 +1,13 @@
-Własna treść repozytorium strong-ubg — dwie licencje:
+Repozytorium strong-ubg zawiera materiały na różnych licencjach.
+Mapa plik → licencja: README.md, sekcja „Licencje” oraz NOTICE.md.
 
-1. Kod (katalog scripts/): MIT License
+Własna treść repozytorium:
+  - kod (scripts/)                          – MIT, LICENSES/MIT.txt
+  - dokumentacja (README.md, docs/), własne
+    przypisania i uwagi w sample/, przyszłe
+    pliki mapowania (data/)                 – CC BY 4.0, LICENSES/CC-BY-4.0.txt
 
-Copyright (c) 2026 strong-ubg contributors
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
-2. Dokumentacja (README.md, docs/) oraz własne przypisania i uwagi w sample/:
-   Creative Commons Uznanie autorstwa 4.0 (CC BY 4.0)
-   https://creativecommons.org/licenses/by/4.0/legalcode.pl
-
-Nie dotyczy cytatów z cudzych utworów — patrz NOTICE.md (w szczególności
-słowa i wersety UBG pozostają na CC BY-ND 4.0, © 2018 Fundacja Wrota Nadziei).
+Materiały źródłowe (sources/) – licencje ich właścicieli, opisane w
+sources/*/SOURCE.md; w szczególności tekst UBG (sources/ubg/) jest
+© 2018 Fundacja Wrota Nadziei, CC BY-ND 4.0 (LICENSES/CC-BY-ND-4.0.txt),
+redystrybuowany bez zmian.

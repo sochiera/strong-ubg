@@ -2,7 +2,7 @@
 """Weryfikacja ręcznych przypisań numerów Stronga do słów UBG (próbka).
 
 Użycie:
-  scripts/fetch_sources.sh                         # raz: pobiera źródła do cache/
+  (źródła są w repo, w sources/; scripts/fetch_sources.sh tylko sprawdza/odświeża)
   python3 -I scripts/verify_sample.py --tokens Gen.1.1 John.3.16
   python3 -I scripts/verify_sample.py sample/annotations.tsv [--out raport.md]
 
@@ -25,21 +25,22 @@ oraz słowa UBG bez anotacji.
 import argparse
 import csv
 import glob
-import json
 import os
 import re
 import sys
 from collections import defaultdict
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-CACHE = os.path.join(ROOT, "cache")
+SRC = os.path.join(ROOT, "sources")
 
+TAGNT1 = "stepbible/TAGNT Mat-Jhn - Translators Amalgamated Greek NT - STEPBible.org CC-BY.txt"
+TAGNT2 = "stepbible/TAGNT Act-Rev - Translators Amalgamated Greek NT - STEPBible.org CC-BY.txt"
 # OSIS -> (kod USFM, plik OSHB lub TAGNT)
 BOOKS = {
-    "Gen": ("GEN", "oshb_Gen.xml"), "Ps": ("PSA", "oshb_Ps.xml"),
-    "Matt": ("MAT", "tagnt_mat_jhn.txt"), "Mark": ("MRK", "tagnt_mat_jhn.txt"),
-    "Luke": ("LUK", "tagnt_mat_jhn.txt"), "John": ("JHN", "tagnt_mat_jhn.txt"),
-    "Acts": ("ACT", "tagnt_act_rev.txt"), "Rom": ("ROM", "tagnt_act_rev.txt"),
+    "Gen": ("GEN", "oshb/wlc/Gen.xml"), "Ps": ("PSA", "oshb/wlc/Ps.xml"),
+    "Matt": ("MAT", TAGNT1), "Mark": ("MRK", TAGNT1),
+    "Luke": ("LUK", TAGNT1), "John": ("JHN", TAGNT1),
+    "Acts": ("ACT", TAGNT2), "Rom": ("ROM", TAGNT2),
 }
 TAGNT_BOOK = {"Matt": "Mat", "Mark": "Mrk", "Luke": "Luk", "John": "Jhn", "Acts": "Act", "Rom": "Rom"}
 
@@ -60,7 +61,7 @@ def split_ref(ref):
 def usfm_verse(dirpath, usfm_code, c, v):
     path = glob.glob(os.path.join(dirpath, f"*-{usfm_code}*.usfm"))
     if not path:
-        raise SystemExit(f"brak pliku USFM dla {usfm_code} w {dirpath} – uruchom fetch_sources.sh")
+        raise SystemExit(f"brak pliku USFM dla {usfm_code} w {dirpath} – sprawdź katalog sources/")
     text = open(path[0], encoding="utf-8").read()
     chap = re.split(r"\\c\s+(\d+)\s", text)
     body = dict(zip(map(int, chap[1::2]), chap[2::2])).get(c, "")
@@ -73,7 +74,7 @@ def usfm_verse(dirpath, usfm_code, c, v):
 def ubg_tokens(ref):
     """Tokeny UBG: (idx, słowo, czy_dodane_przez_tłumacza)."""
     book, c, v = split_ref(ref)
-    raw = usfm_verse(os.path.join(CACHE, "ubg"), BOOKS[book][0], c, v)
+    raw = usfm_verse(os.path.join(SRC, "ubg"), BOOKS[book][0], c, v)
     raw = re.sub(r"\\f .*?\\f\*", "", raw, flags=re.S)  # przypisy
     toks, added, pos = [], False, 0
     for part in re.split(r"(\\add\*?)", raw):
@@ -92,13 +93,13 @@ def ubg_tokens(ref):
 
 def kjv_strongs(ref):
     book, c, v = split_ref(ref)
-    raw = usfm_verse(os.path.join(CACHE, "kjv"), BOOKS[book][0], c, v)
+    raw = usfm_verse(os.path.join(SRC, "kjv-strong"), BOOKS[book][0], c, v)
     return {norm(s) for s in re.findall(r'strong="([HG]\d+)', raw)}
 
 
 def oshb_strongs(ref):
     book, c, v = split_ref(ref)
-    text = open(os.path.join(CACHE, BOOKS[book][1]), encoding="utf-8").read()
+    text = open(os.path.join(SRC, BOOKS[book][1]), encoding="utf-8").read()
     m = re.search(rf'<verse osisID="{book}\.{c}\.{v}">(.*?)</verse>', text, re.S)
     out = []
     for lemma in re.findall(r'<w lemma="([^"]+)"', m.group(1)):
@@ -114,7 +115,7 @@ def tagnt_strongs(ref):
     book, c, v = split_ref(ref)
     key = f"{TAGNT_BOOK[book]}.{c}.{v}#"
     out = []
-    with open(os.path.join(CACHE, BOOKS[book][1]), encoding="utf-8") as fh:
+    with open(os.path.join(SRC, BOOKS[book][1]), encoding="utf-8") as fh:
         for line in fh:
             if not line.startswith(key):
                 continue
@@ -133,11 +134,19 @@ def source_strongs(ref):
 
 
 def lexicon():
+    """Hasła z XML Open Scriptures (domena publiczna): {H7225: {lemma, kjv_def}}."""
     lex = {}
-    for name in ("strongs_hebrew.js", "strongs_greek.js"):
-        t = open(os.path.join(CACHE, name), encoding="utf-8").read()
-        lex.update(json.loads(t[t.index("{"):t.rindex("}") + 1]))
-    return {norm(k): v for k, v in lex.items()}
+    heb = open(os.path.join(SRC, "strongs", "StrongHebrewG.xml"), encoding="utf-8").read()
+    for m in re.finditer(r'<div type="entry" n="(\d+)">\s*<w [^>]*lemma="([^"]*)"(.*?)</div>', heb, re.S):
+        item = re.search(r"<item>\d*\)?\s*(.*?)</item>", m.group(3), re.S)
+        lex["H" + m.group(1)] = {"lemma": m.group(2), "kjv_def": re.sub(r"\s+", " ", item.group(1)) if item else ""}
+    grc = open(os.path.join(SRC, "strongs", "strongsgreek.xml"), encoding="utf-8").read()
+    for m in re.finditer(r'<entry strongs="(\d+)">(.*?)</entry>', grc, re.S):
+        g = re.search(r'unicode="([^"]*)"', m.group(2))
+        k = re.search(r"<kjv_def>:?-*(.*?)</kjv_def>", m.group(2), re.S)
+        lex[norm("G" + m.group(1))] = {"lemma": g.group(1) if g else "",
+                                       "kjv_def": re.sub(r"\s+", " ", k.group(1)) if k else ""}
+    return lex
 
 
 def gloss(lex, s):

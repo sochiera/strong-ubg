@@ -15,7 +15,7 @@ Pliki:
 Odtworzenie:
 
 ```bash
-scripts/fetch_sources.sh                    # ~70 MB do cache/, kilka sekund
+scripts/fetch_sources.sh                    # kontrola SHA-256 źródeł w sources/
 python3 -I scripts/verify_sample.py --tokens Rom.8.28
 python3 -I scripts/verify_sample.py sample/annotations.tsv --out sample/raport_weryfikacji.md
 python3 -I scripts/verify_sample.py sample/annotations_negative.tsv   # kod wyjścia 1
@@ -56,6 +56,6 @@ Wyniki: próbka 82/82 bez błędów, 1 ostrzeżenie numeracji; kontrola negatywn
 6. **Podstawa tekstowa:** BG/UBG tłumaczy TR; filtr „TR” w TAGNT jest
    przybliżeniem (TR ma kilka wydań: Stephanus, Beza, Scrivener).
 7. **Tokenizacja** `\w+` dzieli formy z łącznikiem i skróty; przed etapem
-   produkcyjnym trzeba zamrozić tokenizację i wersję tekstu (SHA-256 w `cache/SHA256SUMS.local`).
+   produkcyjnym trzeba zamrozić tokenizację i wersję tekstu (SHA-256 w `sources/SHA256SUMS`).
 8. Decyzje redakcyjne (np. „kto” → G3588 przy imiesłowie) muszą być spisane
    w wytycznych, inaczej dwóch anotatorów zrobi to różnie.
