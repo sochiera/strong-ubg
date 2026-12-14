@@ -70,6 +70,17 @@ sprawdzalnym automatycznie.
 
 ## Jak powstaje konkordancja
 
+> **Stan (14.12.2026): mechanizm jest zaprojektowany, ale jeszcze nie
+> zaimplementowany.** W repo nie ma jeszcze komendy, która zbuduje całą
+> konkordancję — powstanie w etapie 1 planu (`scripts/build/`, wynik w
+> `data/mapping/`). Dziś działają tylko:
+> `scripts/fetch_sources.sh` (integralność źródeł) i
+> `scripts/verify_sample.py` (tokeny UBG, numery Stronga ze źródeł dla wersetu,
+> walidacja ręcznych przypisań — zalążek kroku 6 poniżej).
+> Ręczne przypisanie jednego wersetu już teraz:
+> `python3 -I scripts/verify_sample.py --tokens Rom.8.28` → dopisz wiersze do
+> TSV jak w `sample/annotations.tsv` → `python3 -I scripts/verify_sample.py plik.tsv`.
+
 **Odpowiedź w skrócie:** hybryda. Skrypty robią wszystko, co da się zrobić
 deterministycznie lub statystycznie; LLM jest jednym z „proponentów” dla
 przypadków niepewnych; **o przyjęciu każdego przypisania decyduje walidator
